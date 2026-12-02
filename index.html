@@ -59,7 +59,7 @@ ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6}
 <header>
   <div class="eyebrow">Food station · 3D view</div>
   <h1>L-shaped food counter with recessed display well</h1>
-  <p class="sub">The front counter has full-height 36" ends with a square step down to an 18" recessed well. The three display machines sit snug in the well with the tallest in the centre. Cladded laminate board front, quartz top and trim, and black metal casing around the shelf box. A return on the left end carries the panini press, and the floating two-bay box shelf sits on the wall from 4 ft to 7 ft. All dimensions in inches.</p>
+  <p class="sub">The front counter has full-height 36" ends with a square step down to an 18" recessed well. The three display machines sit snug in the well with the tallest in the centre. Woodgrain laminate front, moisture-resistant green board with a stucco finish on both sides, all cladding butt-jointed, quartz top and trim, and black metal casing around the shelf box. A return on the left end carries the panini press, and the floating two-bay box shelf sits on the wall from 4 ft to 7 ft. All dimensions in inches.</p>
   <div class="chips"><span class="chip">Front 78 × 24</span><span class="chip">Ends 3½ W × 36 H</span><span class="chip">Well 71 W × 18 H</span><span class="chip">Return 24 × 36 × 36 H</span><span class="chip">Box shelf 72 × 12 × 36</span></div>
 </header>
 
@@ -70,7 +70,7 @@ ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6}
     <button id="v2" aria-pressed="false">Server side</button>
     <button id="v3" aria-pressed="false">Close-up</button>
   </div>
-  <p class="cap">Drag to turn the view, pinch to zoom.</p>
+  <p class="cap">Drag to turn the view, pinch to zoom. Front: woodgrain laminate. Both sides: moisture-resistant green board, stucco finish. All cladding edges butt-jointed, no mitres.</p>
 </section>
 
 <div id="plan" hidden></div><div id="elevC" hidden></div><div id="elevA" hidden></div><div id="elevR" hidden></div><div id="sect" hidden></div><div id="elevB" hidden></div>
@@ -129,7 +129,7 @@ const eqElev=(s,x,e,Y)=>{box(s,x,Y(WELL+e.h),e.w,e.h,S.eq);txt(s,x+e.w/2,Y(WELL+
   line(s,-4,Y(0),LEN+4,Y(0),S.ink,.8);
   dimH(s,0,W0,Y(0)+5,"3½");dimH(s,W0,W1,Y(0)+5,"71");dimH(s,W1,LEN,Y(0)+5,"3½");
   dimH(s,0,LEN,Y(0)+11,"78");
-  dimV(s,0,36,-4,"36");dimV(s,0,WELL,LEN+5,"18");dimV(s,WELL,WELL+25.8,LEN+10,"25.8");
+  dimV(s,Y(36),Y(0),-4,"36");dimV(s,Y(WELL),Y(0),LEN+5,"18");dimV(s,Y(WELL+25.8),Y(WELL),LEN+10,"25.8");
   EQ.forEach(e=>dimH(s,e.x,e.x+e.w,Y(WELL+e.h)-1.5,String(e.w)));
   document.getElementById("elevC").appendChild(s)})();
 
@@ -141,7 +141,7 @@ const eqElev=(s,x,e,Y)=>{box(s,x,Y(WELL+e.h),e.w,e.h,S.eq);txt(s,x+e.w/2,Y(WELL+
   EQ.forEach(e=>eqElev(s,LEN-e.x-e.w,e,Y));
   box(s,LEN-24,Y(36),24,36,S.fill);txt(s,LEN-12,Y(20),"RETURN",{s:2.3,w:600});txt(s,LEN-12,Y(16.5),"(IN FRONT)",{s:2,c:S.muted});
   line(s,-4,Y(0),LEN+4,Y(0),S.ink,.8);
-  dimH(s,0,LEN,Y(0)+6,"78");dimV(s,0,WELL,-4,"18");dimV(s,0,36,LEN+5,"36");
+  dimH(s,0,LEN,Y(0)+6,"78");dimV(s,Y(WELL),Y(0),-4,"18");dimV(s,Y(36),Y(0),LEN+5,"36");
   document.getElementById("elevA").appendChild(s)})();
 
 // ELEV R — return from the aisle, looking at its open face. horizontal = D − 24 (front counter at left, wall at right)
@@ -153,19 +153,22 @@ const eqElev=(s,x,e,Y)=>{box(s,x,Y(WELL+e.h),e.w,e.h,S.eq);txt(s,x+e.w/2,Y(WELL+
   txt(s,h0+PAN.w/2,Y(37.6),"PANINI",{s:2.1,w:600});
   line(s,-4,Y(0),42,Y(0),S.ink,.8);
   dimH(s,0,36,57,"36");dimH(s,h0,h0+PAN.w,Y(47),"22.83");
-  dimV(s,0,36,-4,"36");dimV(s,36,44.66,-4,"8.66");
+  dimV(s,Y(36),Y(0),-4,"36");dimV(s,Y(44.66),Y(36),-4,"8.66");
   document.getElementById("elevR").appendChild(s)})();
 
 // END VIEW from the open (right) end. horizontal = D
 (()=>{const H=88,s=svg("-14 -6 84 104"),Y=h=>H-h;
   const dw=EQ[1];box(s,0,Y(WELL+dw.h),dw.d,dw.h,"none","1.2 .8");dimH(s,dw.d,24,Y(WELL+dw.h)-2,(24-dw.d).toFixed(1));
-  box(s,0,Y(36),24,36,S.fill);box(s,3,Y(4),18,4,"none","1.2 .8");
+  {const d=el(s,"defs",{}),p=el(d,"pattern",{id:"stuc",width:3,height:3,patternUnits:"userSpaceOnUse"});el(p,"rect",{width:3,height:3,fill:"#9dbb97"});
+    [[.6,.7],[2.1,1.4],[1.2,2.4],[2.6,2.7],[.3,1.9]].forEach(([x,y])=>el(p,"circle",{cx:x,cy:y,r:.28,fill:"var(--muted)","fill-opacity":.55}))}
+  box(s,0,Y(34.5),24,30.5,"url(#stuc)");box(s,0,Y(36),24,1.5,S.fill);box(s,3,Y(4),18,4,"none","1.2 .8");
+  txt(s,12,Y(22),"MR GREEN BOARD",{s:2,w:600});txt(s,12,Y(19),"STUCCO FINISH",{s:2,w:600});
   box(s,48,Y(84),12,36,S.fill2);
   line(s,60,Y(88),60,Y(0),S.ink,1.2);txt(s,64,Y(30),"WALL",{s:2.6,c:S.muted,r:1});
   txt(s,36,Y(10),"AISLE",{s:2.6,c:S.muted});txt(s,-7,Y(10),"CUSTOMER",{s:2.2,c:S.muted,r:1});
   line(s,-4,Y(0),66,Y(0),S.ink,.8);
   dimH(s,0,24,95,"24");dimH(s,24,48,95,"24");dimH(s,48,60,95,"12");
-  dimV(s,0,36,-3,"36");dimV(s,0,43.8,30,"43.8");dimV(s,0,48,69,"48");dimV(s,48,84,69,"36");
+  dimV(s,Y(36),Y(0),-3,"36");dimV(s,Y(43.8),Y(0),30,"43.8");dimV(s,Y(48),Y(0),69,"48");dimV(s,Y(84),Y(48),69,"36");
   document.getElementById("sect").appendChild(s)})();
 
 // ELEV B — back wall
@@ -177,7 +180,7 @@ const eqElev=(s,x,e,Y)=>{box(s,x,Y(WELL+e.h),e.w,e.h,S.eq);txt(s,x+e.w/2,Y(WELL+
   box(s,0,Y(36),24,36,S.fill);txt(s,12,Y(20),"RETURN",{s:2.3,c:S.muted});
   line(s,-4,Y(0),82,Y(0),S.ink,.8);
   dimH(s,0,24,99,"24");dimH(s,b0,b0+72,95,"72");dimH(s,b0+2.5,b0+34.75,Y(78),"32¼");dimH(s,b0+37.25,b0+69.5,Y(78),"32¼");dimV(s,Y(80.5),Y(51.5),b0+71,"29");
-  dimV(s,0,36,-4,"36");dimV(s,0,48,86,"48");dimV(s,48,84,86,"36");dimV(s,0,84,92,"84");
+  dimV(s,Y(36),Y(0),-4,"36");dimV(s,Y(48),Y(0),86,"48");dimV(s,Y(84),Y(48),86,"36");dimV(s,Y(84),Y(0),92,"84");
   document.getElementById("elevB").appendChild(s)})();
 
 // ===== 3D RENDER (three.js). Units: inches. x along length, y up, z toward customer =====
@@ -212,6 +215,8 @@ const eqElev=(s,x,e,Y)=>{box(s,x,Y(WELL+e.h),e.w,e.h,S.eq);txt(s,x+e.w/2,Y(WELL+
     g.strokeStyle="#8b847c";g.lineWidth=4;for(let i=0;i<=n;i++){g.beginPath();g.moveTo(i*s,0);g.lineTo(i*s,h);g.stroke();g.beginPath();g.moveTo(0,i*s);g.lineTo(w,i*s);g.stroke()}},[300/48,300/48]);
   const plaster=canvasTex(512,512,(g,w,h)=>{g.fillStyle="#ece6dc";g.fillRect(0,0,w,h);
     for(let i=0;i<5000;i++){g.fillStyle=`rgba(${Math.random()<.5?"255,255,255":"120,110,95"},${rnd(0,.07)})`;g.beginPath();g.arc(rnd(0,w),rnd(0,h),rnd(2,8),0,7);g.fill()}},[4,2]);
+  const stucco=canvasTex(512,512,(g,w,h)=>{g.fillStyle="#8fb08a";g.fillRect(0,0,w,h);
+    for(let i=0;i<14000;i++){const v=Math.random();g.fillStyle=v<.5?`rgba(220,240,215,${rnd(.05,.2)})`:`rgba(40,70,40,${rnd(.04,.16)})`;g.beginPath();g.arc(rnd(0,w),rnd(0,h),rnd(.6,3.2),0,7);g.fill()}},[2,2]);
   const tileC=document.createElement("canvas");tileC.width=240;tileC.height=320;{const g=tileC.getContext("2d");
     g.fillStyle="#dfe5df";g.fillRect(0,0,240,320);for(let i=0;i<5;i++){const l=rnd(24,30);g.fillStyle=`hsl(150,22%,${l}%)`;g.fillRect(i*48+2,2,44,316);
       const gr=g.createLinearGradient(i*48,0,i*48+48,0);gr.addColorStop(0,"rgba(255,255,255,.10)");gr.addColorStop(.5,"rgba(255,255,255,0)");gr.addColorStop(1,"rgba(0,0,0,.12)");g.fillStyle=gr;g.fillRect(i*48+2,2,44,316)}}
@@ -240,7 +245,8 @@ const eqElev=(s,x,e,Y)=>{box(s,x,Y(WELL+e.h),e.w,e.h,S.eq);txt(s,x+e.w/2,Y(WELL+
     glass:Std({color:0xdcebf0,transparent:true,opacity:.16,roughness:.03,metalness:0,envMapIntensity:1.8,depthWrite:false}),
     glow:Std({color:0xffffff,emissive:0xfff2d6,emissiveIntensity:1}), red:Std({color:0xc8261f,emissive:0x5a0905,roughness:.4}),
     pastry:Std({color:0xc9883d,roughness:.7}), bun:Std({color:0xd6a35c,roughness:.75}), sausage:Std({color:0xa8442a,roughness:.45}),
-    floor:Std({map:tile,roughness:.45,envMapIntensity:.5}), wall:Std({map:plaster,roughness:.9,envMapIntensity:.3})
+    floor:Std({map:tile,roughness:.45,envMapIntensity:.5}), wall:Std({map:plaster,roughness:.9,envMapIntensity:.3}),
+    stucco:Std({map:stucco,bumpMap:stucco,bumpScale:.35,roughness:.95,envMapIntensity:.25})
   };
 
   const tx=X=>X-39, tz=D=>30-D;
@@ -260,7 +266,7 @@ const eqElev=(s,x,e,Y)=>{box(s,x,Y(WELL+e.h),e.w,e.h,S.eq);txt(s,x+e.w/2,Y(WELL+
   // front counter: woodgrain laminate, square step from 36" ends down to the 18" well
   B(0,LEN,0,4,3,21,M.kick);
   B(0,W0,4,34.5,0,1,FM(0,W0,4,34.5,LEN,36));B(W1,LEN,4,34.5,0,1,FM(W1,LEN,4,34.5,LEN,36));B(W0,W1,4,16.5,0,1,FM(W0,W1,4,16.5,LEN,36));
-  B(0,1,4,34.5,1,24,FM(36,59,4,34.5,60,36));B(LEN-1,LEN,4,34.5,1,24,FM(1,24,4,34.5,24,36));
+  B(0,1,4,34.5,1,24,M.stucco);B(LEN-1,LEN,4,34.5,1,24,M.stucco);   // sides: MR green board, stucco, butt-jointed behind the front laminate
   B(W0-1,W0,16.5,34.5,1,24,TM(23,18));B(W1,W1+1,16.5,34.5,1,24,TM(23,18));
   B(1,LEN-1,4,5,1,24,M.walnut);B(LEN/2-.5,LEN/2+.5,5,16.5,1,24,M.walnut);B(1,W0-1,18,18.75,1,24,M.walnut);B(W1+1,LEN-1,18,18.75,1,24,M.walnut);
   B(W0,W1,16.5,WELL,-.5,24,M.stone);
@@ -269,7 +275,7 @@ const eqElev=(s,x,e,Y)=>{box(s,x,Y(WELL+e.h),e.w,e.h,S.eq);txt(s,x+e.w/2,Y(WELL+
   
   // return (X 0–24, D 24–60), open to the aisle
   B(3,24,0,4,24,57,M.kick);
-  B(0,1,4,34.5,24,59,FM(1,36,4,34.5,60,36));B(1,24,4,34.5,59,60,M.walnut);B(1,24,4,34.5,24,25,TM(23,30.5));
+  B(0,1,4,34.5,24,59,M.stucco);B(1,24,4,34.5,59,60,M.walnut);B(1,24,4,34.5,24,25,TM(23,30.5));
   B(1,24,4,5,25,59,M.walnut);B(1,24,18,18.75,25,59,M.walnut);
   B(-.5,24,34.5,36,24,60,M.stone);
 
